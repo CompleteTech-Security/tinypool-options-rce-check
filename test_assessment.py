@@ -60,10 +60,6 @@ class AssessmentTests(unittest.TestCase):
     def test_html_is_escaped_and_script_free(self):
         text=c.render_html([c.assess_entry('<script>bad</script>','inventory',FIXED)])
         self.assertNotIn('<script',text.lower());self.assertIn('&lt;script&gt;',text)
-    def test_json_csv_and_html_are_same_assessment(self):
-        for fmt in ['json','csv','html']:
-            code,out,_=self.run_cli('--version',FIXED,'--format',fmt)
-            self.assertEqual(0,code);self.assertIn('fixed_version_reported',out);self.assertIn('not_tested',out)
     def test_output_protects_inputs_and_existing_reports(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'input.json';data=json.dumps({'schema_version':1,'package_version':FIXED});p.write_text(data)

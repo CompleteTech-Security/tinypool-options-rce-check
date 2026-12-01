@@ -4,6 +4,7 @@ import csv
 from datetime import datetime, timedelta, timezone
 import io
 import json
+import re
 import socket
 import unittest
 from unittest import mock
@@ -39,25 +40,35 @@ class ProvenanceTests(unittest.TestCase):
             self.assertEqual(checker.RULES_DATE, report['rules_as_of'])
             self.assertEqual(complete, report['complete'])
             self.assertEqual(count, len(report['results']))
+            self.assertEqual(['not_tested'] * count, [row['exploitability'] for row in report['results']])
             return [r['status'] for r in report['results']]
         self.assertIn(STAMP.isoformat(), text)
         self.assertIn(checker.TOOL_NAME + ' ' + checker.TOOL_VERSION, text)
         self.assertIn('rules as of ' + checker.RULES_DATE, text)
+        self.assertIn('not_tested', text)
         if not complete:
             self.assertIn('Interrupted run.', text)
+        statuses = re.findall(r"""<span class=['"]pill ([a-z_]+)['"]>""", text)
+        self.assertEqual(count, len(statuses))
+        return statuses
 
     def test_complete_and_empty_exports_share_captured_metadata(self):
-        results = [checker.assess_entry('synthetic', 'version', v) for v in ('2.1.0', '2.1.1', '2.1.2')]
-        for rows in (results, []):
+        versions = ['--version', '2.1.0', '--version', '2.1.1', '--version', '2.1.2']
+        assessments = ['potentially_affected', 'unknown', 'fixed_version_reported']
+        for complete_results in (True, False):
+            expected = assessments if complete_results else []
             for fmt in ('csv', 'json', 'html'):
-                with self.subTest(count=len(rows), fmt=fmt), mock.patch.object(checker, 'datetime') as clock:
+                with self.subTest(count=len(expected), fmt=fmt), mock.patch.object(checker, 'datetime') as clock:
                     clock.now.return_value = STAMP
                     out = io.StringIO()
-                    checker.write_report(out, rows, format=fmt)
+                    if complete_results:
+                        with contextlib.redirect_stdout(out):
+                            self.assertEqual(0, checker.main([*versions, '--format', fmt]))
+                    else:
+                        checker.write_report(out, [], format=fmt)
                     clock.now.assert_called_once_with(timezone.utc)
-                    statuses = self.verify_export(out.getvalue(), fmt, count=len(rows), complete=True)
-                    if statuses:
-                        self.assertEqual(['potentially_affected', 'unknown', 'fixed_version_reported'], statuses)
+                    statuses = self.verify_export(out.getvalue(), fmt, count=len(expected), complete=True)
+                    self.assertEqual(expected, statuses)
 
     def test_interrupted_cli_preserves_start_time_and_completed_rows(self):
         real = checker.assess_entry
@@ -86,8 +97,7 @@ class ProvenanceTests(unittest.TestCase):
                     clock.now.side_effect = lambda _tz: now
                     self.assertEqual(130, checker.main(['--version', '2.1.1', '--version', '2.1.2', '--format', fmt]))
                     statuses = self.verify_export(out.getvalue(), fmt, count=completed, complete=False)
-                    if statuses:
-                        self.assertEqual(['unknown'], statuses)
+                    self.assertEqual(['unknown'] if completed else [], statuses)
 
     def test_injected_timestamp_is_shared_without_reading_clock(self):
         for fmt in ('csv', 'json', 'html'):
