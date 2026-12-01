@@ -1,7 +1,7 @@
 """Offline regressions for detached exports and interrupted run identity."""
 import contextlib
 import csv
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import io
 import json
 import socket
@@ -27,6 +27,9 @@ class ProvenanceTests(unittest.TestCase):
                 self.assertEqual(str(complete).lower(), row['report_complete'])
                 self.assertEqual('not_tested', row['exploitability'])
                 self.assertEqual('result' if count else 'summary', row['record_type'])
+                self.assertEqual(checker.CVE_ID, row['cve'])
+                if not count:
+                    self.assertEqual(('', ''), (row['status'], row['input_label']))
             return [r['status'] for r in rows] if count else []
         if fmt == 'json':
             report = json.loads(text)
@@ -61,17 +64,27 @@ class ProvenanceTests(unittest.TestCase):
         for completed in (0, 1):
             for fmt in ('csv', 'json', 'html'):
                 calls = 0
+                now = STAMP
+
                 def assess(*args, **kwargs):
-                    nonlocal calls
+                    nonlocal calls, now
                     calls += 1
+                    now = STAMP + timedelta(seconds=10)
                     if calls > completed:
                         raise KeyboardInterrupt
                     return real(*args, **kwargs)
+
                 out = io.StringIO()
-                with self.subTest(completed=completed, fmt=fmt), mock.patch.object(checker, 'datetime') as clock, mock.patch.object(checker, 'assess_entry', side_effect=assess), mock.patch.object(socket, 'socket', side_effect=AssertionError('offline only')), contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
-                    clock.now.return_value = STAMP
+                with (
+                    self.subTest(completed=completed, fmt=fmt),
+                    mock.patch.object(checker, 'datetime') as clock,
+                    mock.patch.object(checker, 'assess_entry', side_effect=assess),
+                    mock.patch.object(socket, 'socket', side_effect=AssertionError('offline only')),
+                    contextlib.redirect_stdout(out),
+                    contextlib.redirect_stderr(io.StringIO()),
+                ):
+                    clock.now.side_effect = lambda _tz: now
                     self.assertEqual(130, checker.main(['--version', '2.1.1', '--version', '2.1.2', '--format', fmt]))
-                    clock.now.assert_called_once_with(timezone.utc)
                     statuses = self.verify_export(out.getvalue(), fmt, count=completed, complete=False)
                     if statuses:
                         self.assertEqual(['unknown'], statuses)
