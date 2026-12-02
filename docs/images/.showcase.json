@@ -1,0 +1,18 @@
+{
+ "outputs": {
+  "card.svg": {
+   "bytes": 27222,
+   "fingerprint": "70bc3de67bde1676277f895ccaae2c4f4fce1787d818efae1a9c7ed3b57a35bd",
+   "repository_id": 1431648988,
+   "sha256": "9986ff8aa7bbe13c2e5540d5d205137f392164a56a804ded48ce3de88bcc9079",
+   "staged_description": {
+    "live_description_sha256": "0b0f73c9e4013f3fcf74124e68eecc62a20d3db77268ecf3e52c3ca4a24234c1",
+    "sha256": "f1980adbae0b7fd01af9f0c58b575279eaca1240024df0fffffe9a92ded5f408",
+    "text": "Check reported Tinypool evidence for CVE-2026-104849 with the CompleteTech LLC checker."
+   }
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
