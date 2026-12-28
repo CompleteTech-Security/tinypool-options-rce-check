@@ -1,0 +1,151 @@
+{
+ "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+ "evidence": {
+  "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+  "inputs": {
+   "description": "Check Tinypool versions for CVE-2026-104849 (worker options gadget) offline, with CompleteTech LLC reports.",
+   "icon_sha256": "39497486e1946a51f61cb7f39a1956d9b306cad3c59838378ed7ab8262d8f23f",
+   "language": "Python",
+   "license": "AGPL-3.0",
+   "override_sha256": "73f07a654778c6ab6416937b7208129701059719e227b4066415d7efa0611441",
+   "owner": "CompleteTech-Security",
+   "repo": "tinypool-options-rce-check",
+   "topics": [
+    "cli",
+    "cve-2026-104849",
+    "evidence-based",
+    "html-report",
+    "offline",
+    "python",
+    "security",
+    "security-audit",
+    "security-tools",
+    "tinypool"
+   ],
+   "type": "security-check",
+   "visibility": "public"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "0e353f30d8ffb893e175f442e17eadf3ff513a80a8b8ac767401e2545301ab2d"
+   },
+   "docs/images/banner.png": {
+    "sha256": "7fbeff06bcdc816d3cd9d5bea65291e9677b99eb5c5e8a936357fffe8c7ad201"
+   },
+   "docs/images/card.svg": {
+    "sha256": "32dfa690f4098ce388ec58b3e4e80a1c32176bd24ce316c9b0da29bc6f769685"
+   },
+   "docs/images/report-light.png": {
+    "sha256": "b1da9b9279db2af9fa216b7f438d3c2e678a68b878a702a728e6fd119c1c2e32"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "69fac1c766a0091931c2174a1065b024c6dc4ce5b5156c548ea55ebaac3d507c",
+ "inputs": {
+  "description": "Check Tinypool versions for CVE-2026-104849 (worker options gadget) offline, with CompleteTech LLC reports.",
+  "icon_sha256": "39497486e1946a51f61cb7f39a1956d9b306cad3c59838378ed7ab8262d8f23f",
+  "language": "Python",
+  "license": "AGPL-3.0",
+  "override_sha256": "73f07a654778c6ab6416937b7208129701059719e227b4066415d7efa0611441",
+  "owner": "CompleteTech-Security",
+  "repo": "tinypool-options-rce-check",
+  "topics": [
+   "cli",
+   "cve-2026-104849",
+   "evidence-based",
+   "html-report",
+   "offline",
+   "python",
+   "security",
+   "security-audit",
+   "security-tools",
+   "tinypool"
+  ],
+  "type": "security-check",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 204192,
+   "chips": [
+    {
+     "box": [
+      520,
+      238.6,
+      141.6,
+      38
+     ],
+     "kind": "key",
+     "source": "override",
+     "text": "Fixed in 2.1.2"
+    },
+    {
+     "box": [
+      673.6,
+      238.6,
+      96.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "meta",
+     "text": "Python"
+    },
+    {
+     "box": [
+      781.7,
+      238.6,
+      254.3,
+      38
+     ],
+     "kind": "attr",
+     "source": "license",
+     "text": "AGPL-3.0 or commercial"
+    }
+   ],
+   "fingerprint": "69fac1c766a0091931c2174a1065b024c6dc4ce5b5156c548ea55ebaac3d507c",
+   "icon_source": "repo",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1431648988,
+   "scale": 2,
+   "sha256": "7fbeff06bcdc816d3cd9d5bea65291e9677b99eb5c5e8a936357fffe8c7ad201"
+  },
+  "card.svg": {
+   "bytes": 25646,
+   "fingerprint": "69fac1c766a0091931c2174a1065b024c6dc4ce5b5156c548ea55ebaac3d507c",
+   "repository_id": 1431648988,
+   "sha256": "32dfa690f4098ce388ec58b3e4e80a1c32176bd24ce316c9b0da29bc6f769685"
+  }
+ },
+ "provenance": {
+  "fingerprint": "69fac1c766a0091931c2174a1065b024c6dc4ce5b5156c548ea55ebaac3d507c",
+  "first_run_at": "2026-12-28T23:09:41Z",
+  "last_changed_at": "2026-12-28T23:09:41Z",
+  "last_run_at": "2026-12-28T23:09:41Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "docs/images/banner.png",
+   "docs/images/card.svg",
+   "docs/images/report-light.png"
+  ],
+  "target": {
+   "id": "CompleteTech-Security/tinypool-options-rce-check",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}

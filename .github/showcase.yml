@@ -1,0 +1,5 @@
+for: CompleteTech-Security/tinypool-options-rce-check
+subtitle: Worker options prototype pollution gadget
+chips:
+  key:
+  - Fixed in 2.1.2
